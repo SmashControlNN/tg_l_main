@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
-import ProfilesList from '../components/ProfilesList.vue'
+import ProfilesView from '../views/ProfilesView.vue'
+import SettingsView from '../views/SettingsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,12 +15,17 @@ const router = createRouter({
     {
       path: '/profiles',
       name: 'profiles',
-      component: ProfilesList
+      component: ProfilesView
     },
     {
       path: '/about',
       name: 'about',
       component: AboutView
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: SettingsView
     },
     // Redirect any unknown paths to home
     {
