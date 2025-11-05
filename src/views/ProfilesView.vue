@@ -1,3 +1,113 @@
+<script>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { supabase } from '../supabase'
+
+export default {
+  name: 'ProfilesList',
+  setup() {
+    const profiles = ref([])
+    const loading = ref(true)
+    const error = ref(null)
+    const newProfile = ref({ name: '' })
+    const isAdding = ref(false)
+    const isDeleting = ref(null)
+    const addError = ref('')
+
+    async function fetchProfiles() {
+      try {
+        loading.value = true
+        const { data, error: fetchError } = await supabase
+          .from('profiles')
+          .select('*')
+          .order('created_at', { ascending: false })
+
+        if (fetchError) throw fetchError
+        profiles.value = data
+      } catch (err) {
+        console.error('Error fetching profiles:', err)
+        error.value = err
+      } finally {
+        loading.value = false
+      }
+    }
+
+    const formatDate = (dateString) => {
+      return new Date(dateString).toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      })
+    }
+
+    const addProfile = async () => {
+      if (!newProfile.value.name.trim()) return
+
+      isAdding.value = true
+      addError.value = ''
+
+      try {
+        const { data, error: insertError } = await supabase
+          .from('profiles')
+          .insert([{ name: newProfile.value.name.trim() }])
+          .select()
+
+        if (insertError) throw insertError
+
+        if (data && data.length > 0) {
+          profiles.value = [data[0], ...profiles.value]
+          newProfile.value.name = ''
+        }
+      } catch (err) {
+        console.error('Error adding profile:', err)
+        addError.value = 'Failed to add profile. Please try again.'
+      } finally {
+        isAdding.value = false
+      }
+    }
+
+    const deleteProfile = async (id) => {
+      if (!confirm('Are you sure you want to delete this profile?')) return
+
+      isDeleting.value = id
+
+      try {
+        const { error: deleteError } = await supabase
+          .from('profiles')
+          .delete()
+          .eq('id', id)
+
+        if (deleteError) throw deleteError
+
+        profiles.value = profiles.value.filter(profile => profile.id !== id)
+      } catch (err) {
+        console.error('Error deleting profile:', err)
+        error.value = { message: 'Failed to delete profile' }
+      } finally {
+        isDeleting.value = null
+      }
+    }
+
+    onMounted(() => {
+      fetchProfiles()
+    })
+
+    return {
+      profiles,
+      loading,
+      error,
+      newProfile,
+      isAdding,
+      isDeleting,
+      addError,
+      addProfile,
+      deleteProfile,
+      formatDate
+    }
+  }
+}
+</script>
 <template>
   <div class="profiles-view">
     <div class="container">
@@ -51,117 +161,6 @@
     </div>
   </div>
 </template>
-
-<script>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { supabase } from '../supabase'
-
-export default {
-  name: 'ProfilesList',
-  setup() {
-    const profiles = ref([])
-    const loading = ref(true)
-    const error = ref(null)
-    const newProfile = ref({ name: '' })
-    const isAdding = ref(false)
-    const isDeleting = ref(null)
-    const addError = ref('')
-
-    async function fetchProfiles() {
-      try {
-        loading.value = true
-        const { data, error: fetchError } = await supabase
-          .from('profiles')
-          .select('*')
-          .order('created_at', { ascending: false })
-        
-        if (fetchError) throw fetchError
-        profiles.value = data
-      } catch (err) {
-        console.error('Error fetching profiles:', err)
-        error.value = err
-      } finally {
-        loading.value = false
-      }
-    }
-
-    const formatDate = (dateString) => {
-      return new Date(dateString).toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      })
-    }
-
-    const addProfile = async () => {
-      if (!newProfile.value.name.trim()) return
-      
-      isAdding.value = true
-      addError.value = ''
-      
-      try {
-        const { data, error: insertError } = await supabase
-          .from('profiles')
-          .insert([{ name: newProfile.value.name.trim() }])
-          .select()
-        
-        if (insertError) throw insertError
-        
-        if (data && data.length > 0) {
-          profiles.value = [data[0], ...profiles.value]
-          newProfile.value.name = ''
-        }
-      } catch (err) {
-        console.error('Error adding profile:', err)
-        addError.value = 'Failed to add profile. Please try again.'
-      } finally {
-        isAdding.value = false
-      }
-    }
-
-    const deleteProfile = async (id) => {
-      if (!confirm('Are you sure you want to delete this profile?')) return
-      
-      isDeleting.value = id
-      
-      try {
-        const { error: deleteError } = await supabase
-          .from('profiles')
-          .delete()
-          .eq('id', id)
-        
-        if (deleteError) throw deleteError
-        
-        profiles.value = profiles.value.filter(profile => profile.id !== id)
-      } catch (err) {
-        console.error('Error deleting profile:', err)
-        error.value = { message: 'Failed to delete profile' }
-      } finally {
-        isDeleting.value = null
-      }
-    }
-
-    onMounted(() => {
-      fetchProfiles()
-    })
-
-    return {
-      profiles,
-      loading,
-      error,
-      newProfile,
-      isAdding,
-      isDeleting,
-      addError,
-      addProfile,
-      deleteProfile,
-      formatDate
-    }
-  }
-}
-</script>
 
 <style scoped>
 .profiles-view {

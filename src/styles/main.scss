@@ -1,0 +1,75 @@
+// Main styles entry point
+
+// Import variables and mixins first
+@import 'variables';
+@import 'base';
+@import 'utilities';
+
+// Import component styles
+@import '../components/HelloWorld/HelloWorld.scss';
+@import '../components/navigation/NavBar.scss';
+@import '../components/navigation/NavItem.scss';
+@import '../components/navigation/Sidebar.scss';
+@import '../components/navigation/AppHeader.scss';
+@import '../components/navigation/AppFooter.scss';
+
+// Import view styles
+@import '../views/HomeView.scss';
+@import '../views/AboutView.scss';
+@import '../views/ProfileView.scss';
+@import '../views/SettingsView.scss';
+
+// Layout styles
+@import '../layout/AppLayout.scss';
+
+// Telegram WebApp specific styles
+.tg-theme {
+  // This class will be added to the root element when running in Telegram
+  // to ensure Telegram's theme is properly applied
+  
+  // Add any Telegram-specific overrides here if needed
+  body {
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+  }
+  
+  // Ensure proper theming for form elements in Telegram
+  input,
+  textarea,
+  select {
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    border-color: var(--tg-theme-hint-color);
+  }
+  
+  // Style scrollbars to match Telegram's theme
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--tg-theme-hint-color);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background-color: var(--tg-theme-secondary-bg-color);
+  }
+}
+
+// Print styles
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  a {
+    color: #0000ff !important;
+    text-decoration: underline !important;
+  }
+}
