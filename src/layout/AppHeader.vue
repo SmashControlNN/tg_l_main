@@ -27,10 +27,10 @@
 
 <style scoped>
 .app-header {
-  background-color: #2c3e50;
-  color: white;
-  padding: 1rem 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  padding: var(--spacing-md) 0;
+  box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -38,9 +38,9 @@
 }
 
 .container {
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-md);
 }
 
 .nav {
@@ -51,18 +51,18 @@
 }
 
 .logo {
-  color: white;
+  color: var(--color-header-text);
   text-decoration: none;
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
   font-weight: bold;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--spacing-sm);
 }
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--spacing-lg);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -72,9 +72,9 @@
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 0;
+  padding: var(--spacing-sm) 0;
   position: relative;
-  transition: color 0.2s ease;
+  transition: var(--transition-fast);
 }
 
 .nav-link:hover {
@@ -88,8 +88,8 @@
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #42b883;
-  transition: width 0.3s ease;
+  background-color: var(--color-primary);
+  transition: var(--transition-base);
 }
 
 .nav-link:hover::after,
@@ -104,9 +104,9 @@
 @media (max-width: 768px) {
   .nav {
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-md);
   }
-  
+
   .nav-links {
     width: 100%;
     justify-content: space-around;

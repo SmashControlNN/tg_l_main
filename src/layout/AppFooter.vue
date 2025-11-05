@@ -16,37 +16,37 @@ const currentYear = computed(() => new Date().getFullYear());
 
 <style scoped>
 .app-footer {
-  background-color: #2c3e50;
-  color: white;
-  padding: 2rem 0 0;
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  padding: var(--spacing-xl) 0 0;
   margin-top: auto;
   width: 100%;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-md);
 }
 
 .footer-content {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
 }
 
 .footer-section h4 {
-  color: #42b883;
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-lg);
 }
 
 .footer-section p,
 .footer-section a {
   color: rgba(255, 255, 255, 0.7);
-  line-height: 1.6;
-  transition: color 0.2s ease;
+  line-height: var(--line-height-normal);
+  transition: var(--transition-fast);
 }
 
 .footer-section a:hover {
@@ -61,14 +61,14 @@ const currentYear = computed(() => new Date().getFullYear());
 }
 
 .footer-section li {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--spacing-sm);
 }
 
 
 @media (max-width: 768px) {
   .footer-content {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--spacing-lg);
   }
 }
 </style>

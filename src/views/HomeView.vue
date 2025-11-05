@@ -32,98 +32,77 @@
 <style scoped>
 .home-view {
   max-width: 100%;
-  padding: 2rem 0;
+  padding: var(--spacing-xl) 0;
 }
 
 .hero {
   text-align: center;
-  padding: 4rem 1rem;
+  padding: 4rem var(--spacing-md);
   background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-  border-radius: 8px;
-  margin-bottom: 3rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .hero h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  color: #2c3e50;
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
 }
 
 .hero p {
-  font-size: 1.2rem;
-  color: #4a5568;
-  margin-bottom: 2rem;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
 }
 
 .cta-button {
   display: inline-block;
-  background-color: #42b883;
+  background-color: var(--color-primary);
   color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
+  padding: 0.75rem var(--spacing-lg);
+  border-radius: var(--radius);
   text-decoration: none;
   font-weight: 500;
-  transition: background-color 0.2s ease;
+  transition: var(--transition-fast);
 }
 
 .cta-button:hover {
-  background-color: #359f73;
+  background-color: var(--color-primary-hover);
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
 }
 
 .feature-card {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--color-bg);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .feature-card h3 {
-  color: #2c3e50;
+  color: var(--color-text);
   margin-bottom: 0.75rem;
 }
 
 .feature-card p {
-  color: #4a5568;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
 }
 
-/* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .hero {
     background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-  }
-  
-  .hero h1 {
-    color: #f7fafc;
-  }
-  
-  .hero p {
-    color: #cbd5e0;
-  }
-  
-  .feature-card {
-    background: #2d3748;
-  }
-  
-  .feature-card h3 {
-    color: #f7fafc;
-  }
-  
-  .feature-card p {
-    color: #cbd5e0;
   }
 }
 </style>
